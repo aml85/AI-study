@@ -451,11 +451,11 @@ def blue_header(text: str):
 
 
 def main():
-    st.set_page_config(page_title="ملخص تعليمي خفيف", page_icon="📚")
-    blue_header("📚 تلخيص المحتوى التعليمي (Qwen صغير، بدون API)")
+    st.set_page_config(page_title="AI STUDY ASSISTANT ", page_icon="📚")
+    blue_header("📚 AI STUDY ASSISTANT")
 
     if not find_font_path():
-        st.warning("لم أجد خطًا يدعم العربية. ضعي ملف .ttf في مجلد fonts بجانب app.py.")
+        st.warning("لم أجد خطًا يدعم العربية. ضع ملف .ttf في مجلد fonts بجانب app.py.")
 
     with st.sidebar:
         st.header("الإعدادات")
@@ -463,9 +463,9 @@ def main():
         n_cards = st.slider("عدد بطاقات المعلومات", 1, 6, 3)
         st.caption("النموذج يعمل على CPU، فالمعالجة قد تأخذ من 1 إلى 3 دقائق.")
 
-    uploaded = st.file_uploader("ارفعي ملف PDF", type=["pdf"])
+    uploaded = st.file_uploader("ارفع ملف PDF", type=["pdf"])
 
-    if uploaded and st.button("ابدئي المعالجة", type="primary"):
+    if uploaded and st.button("ابدء التلخيص", type="primary"):
         text = extract_text(uploaded)
         if len(text) < 50:
             st.error("لم أستطع استخراج نص من الملف (ربما هو صور ممسوحة ضوئيًا).")
@@ -528,13 +528,13 @@ def main():
                 unsafe_allow_html=True,
             )
         st.divider()
-        st.subheader("💬 اسألي عن الملف" if rtl else "💬 Ask about the file")
+        st.subheader("💬 اسأل عن الملف" if rtl else "💬 Ask about the file")
         history = st.session_state.setdefault("chat_history", [])
         for m in history:
             with st.chat_message(m["role"]):
                 st.write(m["content"])
 
-        question = st.chat_input("اكتبي سؤالك هنا..." if rtl else "Type your question...")
+        question = st.chat_input("اكتب سؤالك هنا..." if rtl else "Type your question...")
         if question:
             with st.chat_message("user"):
                 st.write(question)
