@@ -512,7 +512,7 @@ def main():
         st.divider()
         try:
             st.download_button(
-                "⬇️ Upload PDF file",
+                "⬇️ Download PDF file",
                 data=build_pdf(result, images, lang),
                 file_name="summary.pdf",
                 mime="application/pdf",
