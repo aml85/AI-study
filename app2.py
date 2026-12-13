@@ -147,7 +147,7 @@ def summarize(tok, model, text: str, language: str, progress):
     if len(chunks) > 1:
         partials = []
         for i, ch in enumerate(chunks):
-            progress(f"Summary the part {i + 1} من {len(chunks)}...")
+            progress(f"Summary the part {i + 1} from {len(chunks)}...")
             partials.append(
                 chat(
                     tok, model,
