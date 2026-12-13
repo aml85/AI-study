@@ -147,7 +147,7 @@ def summarize(tok, model, text: str, language: str, progress):
     if len(chunks) > 1:
         partials = []
         for i, ch in enumerate(chunks):
-            progress(f"تلخيص الجزء {i + 1} من {len(chunks)}...")
+            progress(f"Summary the part {i + 1} من {len(chunks)}...")
             partials.append(
                 chat(
                     tok, model,
@@ -158,7 +158,7 @@ def summarize(tok, model, text: str, language: str, progress):
             )
         material = "\n\n".join(partials)
 
-    progress("كتابة الملخص النهائي...")
+    progress("Writing the final summary...")
     raw = chat(
         tok, model,
         "You are an expert educational content designer.",
@@ -459,13 +459,13 @@ def main():
 
     with st.sidebar:
         st.header("الإعدادات")
-        language = st.selectbox("لغة الملخص", ["Arabic", "English"])
-        n_cards = st.slider("عدد بطاقات المعلومات", 1, 6, 3)
-        st.caption("النموذج يعمل على CPU، فالمعالجة قد تأخذ من 1 إلى 3 دقائق.")
+        language = st.selectbox("summary language", ["Arabic", "English"])
+        n_cards = st.slider("Number of cards", 1, 6, 3)
+        st.caption("CPU works on the moel، Processing needs from 1 to 3 minutes.")
 
-    uploaded = st.file_uploader("ارفع ملف PDF", type=["pdf"])
+    uploaded = st.file_uploader("Upload PDF File", type=["pdf"])
 
-    if uploaded and st.button("ابدء التلخيص", type="primary"):
+    if uploaded and st.button("Start summary", type="primary"):
         text = extract_text(uploaded)
         if len(text) < 50:
             st.error("لم أستطع استخراج نص من الملف (ربما هو صور ممسوحة ضوئيًا).")
@@ -512,7 +512,7 @@ def main():
         st.divider()
         try:
             st.download_button(
-                "⬇️ تحميل الملخص كملف PDF",
+                "⬇️ Upload PDF file",
                 data=build_pdf(result, images, lang),
                 file_name="summary.pdf",
                 mime="application/pdf",
