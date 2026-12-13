@@ -462,7 +462,12 @@ def main():
         language = st.selectbox("summary language", ["Arabic", "English"])
         n_cards = st.slider("Number of cards", 1, 6, 3)
         st.caption("CPU works on the moel، Processing needs from 1 to 3 minutes.")
-
+st.divider()
+    if st.button("🗑️ مسح الجلسة وملف جديد", use_container_width=True):
+        for key in ["result", "images", "captions", "language", "doc_text", "chat_history"]:
+            st.session_state.pop(key, None)
+        st.session_state["uploader_key"] += 1
+        st.rerun()
     uploaded = st.file_uploader("Upload PDF File", type=["pdf"])
 
     if uploaded and st.button("Start summary", type="primary"):
