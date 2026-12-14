@@ -505,16 +505,16 @@ def main():
         st.warning("لم أجد خطًا يدعم العربية. ضع ملف .ttf في مجلد fonts بجانب app.py.")
 
     with st.sidebar:
-        st.header("Settings")
+        st.header("الإعدادات")
         language = st.selectbox("summary language", ["Arabic", "English"])
         st.caption("CPU works on the moel، Processing needs from 1 to 3 minutes.")
 
         st.divider()
-        st.subheader("Session")
+        st.subheader("الجلسة")
         if "result" in st.session_state:
-            st.button("🧹 Clear chat", on_click=clear_chat, use_container_width=True)
+            st.button("🧹 مسح المحادثة فقط", on_click=clear_chat, use_container_width=True)
         st.button(
-            "🗑️ Delete session and start over",
+            "🗑️ مسح الجلسة والبدء من جديد",
             on_click=reset_session,
             use_container_width=True,
         )
