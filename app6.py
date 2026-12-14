@@ -512,7 +512,7 @@ def main():
         st.divider()
         st.subheader("Session")
         if "result" in st.session_state:
-            st.button("🧹 Delete session", on_click=clear_chat, use_container_width=True)
+            st.button("🧹 Clear chat", on_click=clear_chat, use_container_width=True)
         st.button(
             "🗑️ Delete session and start over",
             on_click=reset_session,
